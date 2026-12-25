@@ -1,7 +1,7 @@
 """Whether she really lives on this computer: a client as the phone is one signs in, sees her move, hears her greet and signs out again.
 Nothing is said to the bot. The first time she needs a few minutes to get ready.
 It also measures how fast she is drawn here (data/measured.json): a piece of 0.96 seconds of picture has to be ready in less than that."""
-import asyncio, json, os, re, ssl, sys, time
+import asyncio, glob, json, os, re, ssl, sys, time
 import aiohttp, numpy as np
 from aiortc import RTCConfiguration, RTCPeerConnection, RTCSessionDescription
 from aiortc.mediastreams import AudioStreamTrack
@@ -50,8 +50,11 @@ async def main():
                 await pc.setLocalDescription(await pc.createOffer())
                 await ws.send_json({"type": "private", "on": True})
                 await ws.send_json({"type": "offer", "sdp": pc.localDescription.sdp})
+                # Her short first words ("רגע.") are made in a quiet moment of a conversation, and a first real one may have none that is long enough:
+                # this one stays until they are there, so that she answers fast from the first question on. She does well without them, so not for ever.
+                words = lambda: glob.glob("data/sharp/*.react-*.npz") + glob.glob("data/light/words/*.react-*.npz")
                 end, greeted = time.time() + 900, 0
-                while time.time() < end and not (greeted and time.time() - greeted > 9):
+                while time.time() < end and not (greeted and time.time() - greeted > 9 and (words() or time.time() - greeted > 120)):
                     try:
                         w = await ws.receive(timeout=.5)
                     except asyncio.TimeoutError:
@@ -77,7 +80,7 @@ async def main():
     moved = [np.abs(a[1] - b[1]).mean() for a, b in zip(pics, pics[5:])]
     size = pics[-1][1].shape[0] * 16 if pics else 0
     r = {"pictures": len(pics), "size": size, "moves": bool(moved and max(moved) > .5), "voice_s": round(len(loud) * .02, 1),
-         "speaks": any(m["type"] == "bot_text" for m in seen)}
+         "speaks": any(m["type"] == "bot_text" for m in seen), "first_words": bool(words())}
     took, picture = drawn()
     r |= {"piece_s": took, "picture": picture, "keeps_up": None if took is None else took <= PIECE * .875}       # .84: where the engine itself steps down
     with open("data/measured.json", "w", encoding="utf8") as f:
