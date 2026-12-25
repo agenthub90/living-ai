@@ -38,7 +38,10 @@ if (-not $Name) { $Name = 'נועה' }
 $steps = $steps -replace 'נועה', $Name
 if (-not $Port) {
     $busy = @(Get-NetTCPConnection -State Listen -ErrorAction SilentlyContinue | ForEach-Object LocalPort)
-    $Port = 47900, 48900, 49900, 46900 | Where-Object { $p = $_; -not (0..3 | Where-Object { $busy -contains ($p + $_) }) } | Select-Object -First 1
+    # Windows keeps ranges of ports for itself (Hyper-V takes new ones at every start): nobody listens there, and still she may not. Only taking one tells.
+    function Mine($p) { try { $s = New-Object Net.Sockets.Socket 'InterNetwork', 'Stream', 'Tcp'; $s.ExclusiveAddressUse = $true; $s.Bind((New-Object Net.IPEndPoint ([Net.IPAddress]::Any), $p)); $true } catch { $false } finally { if ($s) { $s.Close() } } }
+    $Port = 47900, 48900, 49900, 46900 | Where-Object { $p = $_; -not (0..3 | Where-Object { $busy -contains ($p + $_) -or -not (Mine ($p + $_)) }) } | Select-Object -First 1      # the ports the phone's app looks at
+    if (-not $Port) { State 'failed' 'no free port: 47900, 48900, 49900 and 46900 are all taken'; Write-Host 'נעצר: אין פורט פנוי (47900, 48900, 49900 ו-46900 תפוסים).'; exit 1 }
 }
 if (-not $Distro) {                                  # a Linux of that name that lives elsewhere is another copy's
     $all = @{}; Get-ChildItem HKCU:\Software\Microsoft\Windows\CurrentVersion\Lxss -ErrorAction SilentlyContinue | Get-ItemProperty | Where-Object DistributionName | ForEach-Object { $all[$_.DistributionName] = "$($_.BasePath)" -replace '^\\\\\?\\', '' }
