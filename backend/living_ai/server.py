@@ -340,12 +340,17 @@ class App:
         """The waiting screen's film, once per face, in the background."""
         if os.environ.get("LIVING_AI_DRAW"):
             return                                                      # a trial of the other way of drawing: her film stays
+        if id_ in (busy := self.__dict__.setdefault("filming", set())):
+            return                                                      # every conversation asks; one makes it
+        busy.add(id_)
         async def go():
             try:
                 if await asyncio.to_thread(make_rest, idle, self.personas.rest(id_)):
                     log.info("waiting film of %s ready", id_)
             except Exception as e:
                 log.warning("waiting film failed: %r", e)
+            finally:
+                busy.discard(id_)
         t = asyncio.create_task(go())
         self.jobs.add(t)
         t.add_done_callback(self.jobs.discard)

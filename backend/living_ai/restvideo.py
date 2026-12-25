@@ -2,7 +2,7 @@
 her falling asleep, for when nobody came for long: from `asleep_from` on it can be repeated.
 
 Made once per face, so nothing runs on the PC while nobody is talking."""
-import hashlib, itertools, json, os
+import hashlib, itertools, json, os, threading
 from fractions import Fraction
 import av
 import cv2
@@ -85,8 +85,16 @@ def moment(path, film, ms):
     return tuple(m[int(ms * FPS / 1000) % len(m)]) if m else None
 
 
+ONE = threading.Lock()                                      # two that write one film at a time leave a broken one
+
+
 def make(idle, path, seconds=150, card=None):
     """Writes `path` unless it already shows this movement, and the one of her sleeping next to it. Returns whether it was written."""
+    with ONE:
+        return _make(idle, path, seconds, card)
+
+
+def _make(idle, path, seconds, card):
     mark, k = path + ".key", key(idle)
     if os.path.exists(path) and os.path.exists(mark):
         with open(mark) as f:

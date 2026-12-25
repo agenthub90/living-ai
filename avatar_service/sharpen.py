@@ -7,7 +7,8 @@ stdin/stdout, as service.py: uint32 LE json length, uint32 LE binary length, jso
   {"op":"face","cut":[x,y,side],"lids":file or null} + the portrait's file -> {"sizes":[],"ms":t}: whose pictures come from now on. cut: the
   part of the portrait that is drawn, in pixels of OUT; {"sizes":[...],"cut":true} are pictures of that part, and come
   back within the portrait. With "lids" (detail.py) her eyes stay sharp, and "blink":[0 or which picture of the blink, ...] says when she blinks
-  {"sizes":[...],"own":true}: one whole clip all of her was drawn in; where its drawn blinks smear, her own eyes blink (detail.moments)
+  {"sizes":[...],"own":true}: one whole clip all of her was drawn in; where its drawn blinks smear, her own eyes blink (detail.moments),
+  and where a fast move smears all of her, the picture gets its fine detail back (crisp.py)
   "hands": a file of gestures (hands.py) or null; "hand":[null or [name, which picture of it], ...] lays them over the finished pictures
 """
 import ctypes, json, os, struct, sys, time
@@ -16,6 +17,7 @@ import cupy as cp
 import cv2
 import numpy as np
 from nvvfx import VideoSuperRes as V
+from crisp import crisped
 from detail import Detail, moments, unstriped
 from hands import Hands
 
@@ -94,6 +96,8 @@ def main(rx, tx, clean="DEBLUR_ULTRA", much=.5):
             js.append(blob[o:o + n])
             o += n
         xs = list(pool.map(lambda j: read(j, part if m.get("cut") else face, not m.get("own")), js))
+        if m.get("own"):                                             # a head that turns fast comes smeared from the video model (crisp.py);
+            xs = [(y, *x[1:]) for y, x in zip(crisped([x[0] for x in xs]), xs)]      # she was looked at as she was drawn
         if m.get("cut") and part and part.lids:
             es = steps([x[2] for x in xs], m.get("blink") or [0] * len(xs), tail)
             xs, tail = [(*x, e) for x, e in zip(xs, es)], es[-1][1] if es else 0.0

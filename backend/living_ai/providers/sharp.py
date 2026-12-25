@@ -127,7 +127,7 @@ class Sharp:
         """The prepared movement, sharpened once and kept in the cache under `name` (deleted with the character).
         whole: how many at the end show all of the portrait and not only the drawn part; joins: where clips leave from and return to;
         clips: how many pictures each of those at the end has, one clip after the other: each is looked at as one, for its blinks."""
-        h = hashlib.sha256((b"8" + open(self.lids, "rb").read() if self.lids else b"5") + self.face + repr((self.cut, whole)).encode())
+        h = hashlib.sha256((b"9" + open(self.lids, "rb").read() if self.lids else b"5") + self.face + repr((self.cut, whole)).encode())
         for j in jpegs[::97]:
             h.update(j)
         f = os.path.join(self.cache, f"{name}.{len(jpegs)}.{h.hexdigest()[:12]}.npz")
