@@ -88,7 +88,7 @@ def main(rx, tx, clean="DEBLUR_ULTRA", much=.5):
             p = cv2.imdecode(np.frombuffer(blob, np.uint8), 1)
             p = None if p is None or p.shape[0] != p.shape[1] else p
             face, part = None if p is None else Detail(p, OUT, lids=m.get("cut") and m.get("lids")), None if p is None or not m.get("cut") else Detail(p, OUT, cut=m["cut"], lids=m.get("lids"))
-            hands = Hands(m["hands"]) if m.get("hands") else None
+            hands = Hands(m["hands"], OUT) if m.get("hands") else None
             send({"sizes": [], "ms": round((time.time() - t) * 1000), "blink": len(part.lids) if part and part.lids else 0, "hands": hands.sizes if hands else {}})
             continue
         js = []

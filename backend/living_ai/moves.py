@@ -20,7 +20,7 @@ SAID = (                                                # her own words
     ("heart", _w("תודה", "מצטערת", "סליחה", "מעריכה", "אוהבת", "מרגש", "מקווה", "בכיף", "שמחה", "נעים", "מבינה אותך")),
     ("good", _w("מעולה", "מצוין", "מצויין", "כל הכבוד", "נהדר", "יופי", "בוצע", "סגור", "בשמחה", "אין בעיה", "בהצלחה", "מושלם", "נשמע טוב", "הצליח")),
 )
-BEATS = ("show", "talk", "turn")                        # nothing in the words: as people move a hand while they explain (those she has)
+BEATS = ("show", "talk", "shrug", "turn")               # nothing in the words: as people move a hand while they explain (those she has)
 BEAT_S, GAP_S, OFTEN = 1.8, 2.5, .6                     # a sentence this long; this long after her hand went down; how often then
 
 
