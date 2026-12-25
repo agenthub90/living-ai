@@ -12,6 +12,9 @@ class Still:
     async def __call__(self, jpegs, **_):
         return jpegs
 
+    async def up(self):
+        pass
+
     def forget(self, name):
         pass
 

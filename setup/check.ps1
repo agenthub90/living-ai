@@ -74,7 +74,7 @@ elseif ($strong) { "ציור מלא: כל הפנים נוצרות בזמן אמ�
 else { "ציור מלא, אבל הכרטיס הזה חלש מזה שעליו היא נמדדה ($MEASURED) ולא נמדד בעצמו: ייתכן שהתמונה תהיה פחות חדה, כי המנוע מקטין אותה לבד כשהוא לא עומד בקצב. ההתקנה מסתיימת במדידה אמיתית." }
 $r = [ordered]@{ ok = $ok; score = $score; grade = $grade; how = $how; missing = $missing; notes = $notes; draw = $draw; measured = [bool]$same; needs = $rows
     gpu = $name; gpu_mb = [int]$mem; driver = $driver; chip = $chip; cpu = "$("$($cpu.Name)".Trim())"; threads = $threads; free_gb = $free; ram_gb = $ram; windows = $build; wsl = $wsl; agent_hub = $hub; installed = $done
-    download_gb = $(if ($light) { $null } else { 15 }); disk_gb = $(if ($light) { $null } else { 26 }) }     # of the light way: not measured yet
+    download_gb = $(if ($light) { $null } else { 15 }); disk_gb = $(if ($light) { 6 } else { 26 }) }     # the light way: 5.7 on the disk when it is done; what it downloads on the way was not measured
 if ($Show) {
     "ציון: $score מתוך 100 ($grade)"; $how; ''
     foreach ($x in $rows) { "$(if ($x.ok) { '[v]' } else { '[x]' }) $($x.what): $($x.have)   (צריך: $($x.need))" }

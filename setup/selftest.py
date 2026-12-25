@@ -53,9 +53,13 @@ async def main():
                 end, greeted = time.time() + 900, 0
                 while time.time() < end and not (greeted and time.time() - greeted > 9):
                     try:
-                        m = json.loads((await ws.receive(timeout=.5)).data)
-                    except (asyncio.TimeoutError, TypeError):
+                        w = await ws.receive(timeout=.5)
+                    except asyncio.TimeoutError:
                         continue
+                    if w.type != aiohttp.WSMsgType.TEXT:            # she closed it: her start failed, and waiting on would take the whole quarter of an hour
+                        print("she closed the conversation:", *[m.get("message", "") for m in seen if m["type"] == "error"], flush=True)
+                        break
+                    m = json.loads(w.data)
                     seen.append(m)
                     if m["type"] == "answer":
                         await pc.setRemoteDescription(RTCSessionDescription(m["sdp"], "answer"))
