@@ -13,8 +13,8 @@ if ($args -notcontains '-quiet' -and (& "$PSScriptRoot\allow.ps1") -eq 'no') {
 }
 if (-not (Up)) {
     $env:PYTHONPATH = "backend"; $env:LIVING_AI_WARM = "1"; $env:__PYVENV_LAUNCHER__ = "$root\.venv\Scripts\python.exe"; New-Item -ItemType Directory -Force logs | Out-Null
-    Start-Process $py -ArgumentList '-X', 'utf8', '-m', 'living_ai' -WindowStyle Hidden -RedirectStandardOutput logs\run.txt -RedirectStandardError logs\err.txt
-    for ($i = 0; $i -lt 150 -and -not (Up); $i++) { Start-Sleep 1 }
+    $run = Start-Process $py -ArgumentList '-X', 'utf8', '-m', 'living_ai' -WindowStyle Hidden -PassThru -RedirectStandardOutput logs\run.txt -RedirectStandardError logs\err.txt
+    for ($i = 0; $i -lt 150 -and -not (Up) -and -not $run.HasExited; $i++) { Start-Sleep 1 }      # one that fell at once is not waited for
 }
 if (Up) { if ($args -notcontains '-quiet') { Start-Process $page } }
 elseif ($args -contains '-quiet') { Write-Host "Living AI did not start: logs\err.txt"; exit 1 }
