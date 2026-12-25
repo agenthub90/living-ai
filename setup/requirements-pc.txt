@@ -1,0 +1,14 @@
+aiohttp==3.14.5
+aioice==0.15.1
+aiortc==1.18.0
+av==19.1.0
+cryptography==51.0.1
+hebrew-num2words==0.1.0
+numpy==2.5.5
+onnxruntime==1.29.0
+opencv-python-headless==5.1.0.95
+pillow==13.0.0
+segno==1.6.6
+sherpa-onnx==2.0.4
+soundfile==0.14.0
+blue-onnx @ https://github.com/maxmelichov/BlueTTS/archive/261a785c1080dacf0c264208b6c2bbfa5009278d.zip

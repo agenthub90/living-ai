@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self' http://127.0.0.1:47901; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#17120e">
+<title>נועה</title>
+<meta name="description" content="נועה: דמות חיה שמדברים איתה בעברית, בקול, מהדפדפן או מהטלפון.">
+<script src="/files/clean.js"></script>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
+<link rel="apple-touch-icon" href="/images/icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="נועה">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preload" as="image" href="/images/noa.jpg">
+<link rel="stylesheet" href="/files/style.css">
+</head>
+<body data-mode="home">
+<div class="stage" id="stage">
+  <video id="film" src="/media/noa.mp4" poster="/images/noa.jpg" autoplay muted loop playsinline disablepictureinpicture aria-label="נועה"></video>
+  <video id="live" autoplay playsinline disablepictureinpicture aria-label="נועה, בשידור חי"></video>
+</div>
+<div class="shade" aria-hidden="true"></div>
+
+<main class="home" id="home">
+  <h1>נועה</h1>
+  <p class="lead">מדברים איתה בעברית, כמו עם אדם. היא שומעת, עונה בקול, ואפשר גם להיכנס לה לדברים.</p>
+  <div class="acts">
+    <button class="go" id="go">לדבר עם נועה</button>
+    <button class="quiet" id="get" hidden>התקנה כאפליקציה</button>
+    <button class="quiet" id="how">איך מתחברים</button>
+  </div>
+  <p class="where" id="where" role="status"></p>
+</main>
+
+<section class="call" id="call" hidden aria-label="שיחה">
+  <button class="tap" id="tap" aria-label="נגיעה בנועה: לדבר, או לעצור אותה"></button>
+  <aside class="card" id="card" aria-labelledby="cardTitle" hidden>
+    <button class="shut" id="cardShut" aria-label="להסיר את מה שמוצג"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <h2 id="cardTitle"></h2>
+    <figure id="cardPic"><button id="cardBig" aria-label="הגדלת התמונה"><img id="cardImg" alt=""></button><figcaption id="cardFrom"></figcaption></figure>
+    <p id="cardText"></p>
+    <ul id="cardItems"></ul>
+    <div class="table" id="cardTable" tabindex="0"><table id="cardRows"></table></div>
+    <a id="cardLink" target="_blank" rel="noopener noreferrer"></a>
+  </aside>
+  <div class="foot" id="foot">
+    <div class="work" id="work" hidden><span>בעבודה</span><button id="halt">עצירה</button></div>
+    <p class="words" id="words" hidden></p>
+    <p class="ear" id="ear" role="status"></p>
+    <form class="write" id="write" hidden>
+      <label class="sr" for="line">הודעה לנועה</label>
+      <input id="line" autocomplete="off" maxlength="2000" enterkeyhint="send" placeholder="כתבו לנועה">
+      <button>שליחה</button>
+    </form>
+    <div class="dock">
+      <button id="mic" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-5a3.5 3.5 0 1 0-7 0v5A3.5 3.5 0 0 0 12 15Zm-6.5-4a6.5 6.5 0 0 0 13 0M12 17.500V21"/><path class="no" d="m4 4 16 16"/></svg><span>מיקרופון</span></button>
+      <button id="type" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 7h16v10H4zM7 10h.01M10 10h.01M13 10h.01M16.500 10h.01M8 14h8"/></svg><span>כתיבה</span></button>
+      <button id="subs" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4zM7 11h5M15 11h2M7 14.500h2M12 14.500h5"/></svg><span>כתוביות</span></button>
+      <button id="end" class="end"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg><span>סיום</span></button>
+    </div>
+  </div>
+</section>
+
+<button class="gear" id="gear" aria-label="הגדרות"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2.200"/><circle cx="9" cy="17" r="2.200"/></svg></button>
+
+<dialog id="set" aria-labelledby="setTitle">
+  <h2 id="setTitle" tabindex="-1" autofocus>במה נועה עובדת</h2>
+  <p id="setText" role="status"></p>
+  <div id="setAll"></div>
+  <p class="small" id="setKeys" hidden></p>
+  <div class="acts"><button class="quiet" id="setClose">סגירה</button></div>
+</dialog>
+
+<dialog id="ask" aria-labelledby="askTitle">
+  <h2 id="askTitle"></h2>
+  <p id="askText"></p>
+  <div class="acts"><button class="go" id="yes">אישור</button><button class="quiet" id="no">לא</button></div>
+</dialog>
+
+<dialog id="big" aria-label="תמונה גדולה"><button id="bigShut" aria-label="סגירת התמונה"><img id="bigImg" alt=""></button></dialog>
+
+<dialog id="join" aria-labelledby="joinTitle">
+  <h2 id="joinTitle" tabindex="-1" autofocus>איך מתחברים לנועה</h2>
+  <p>נועה רצה על המחשב שלכם, והדפדפן מתחבר ישר אליו. מחברים כל דפדפן פעם אחת:</p>
+  <ol>
+    <li><b>במחשב שבו נועה מותקנת:</b> פותחים שם את האתר הזה ולוחצים "לדבר עם נועה". הוא מתחבר לבד.</li>
+    <li><b>בטלפון או במחשב אחר:</b> במחשב של נועה פותחים את <b dir="ltr">127.0.0.1:47901</b> וסורקים במצלמת הטלפון את הקוד שמופיע שם. זה הכול. אפשר גם להעתיק משם את הקישור ולהדביק כאן.</li>
+  </ol>
+  <form class="write" id="paste">
+    <label class="sr" for="link">קישור החיבור מהמחשב</label>
+    <input id="link" dir="ltr" autocomplete="off" spellcheck="false" placeholder="קישור מהמחשב">
+    <button>חיבור</button>
+  </form>
+  <p class="small">הקול, התמונה והמילים עוברים מוצפנים בין הדפדפן למחשב שלכם. האתר רק עוזר להם למצוא זה את זה, ולא יכול לקרוא אותם.</p>
+  <div class="acts"><button class="quiet" id="joinClose">סגירה</button><button class="quiet" id="forget" hidden>לנתק את הדפדפן הזה</button></div>
+</dialog>
+
+<dialog id="install" aria-labelledby="installTitle">
+  <h2 id="installTitle" tabindex="-1" autofocus>נועה כאפליקציה</h2>
+  <section id="android" hidden>
+    <h3>אפליקציית Android</h3>
+    <p id="apkHere">האפליקציה המלאה: במסך מלא, וגם רואה דרך המצלמה. מורידים, פותחים את הקובץ ומאשרים התקנה מהמקור הזה. בפתיחה מקלידים את הקוד בן 6 הספרות מהמחשב, מהדף <b dir="ltr">127.0.0.1:47901</b></p>
+    <p id="apkFar">האפליקציה המלאה מותקנת בטלפון: במסך מלא, וגם רואה דרך המצלמה. <span id="apkScan">סורקים את הקוד במצלמה של הטלפון, והאתר נפתח שם על ההורדה.</span><span id="apkOpen">מורידים את הקובץ למחשב, מעבירים אותו לטלפון ופותחים אותו שם.</span></p>
+    <img id="apkQr" alt="קוד QR שפותח את ההורדה בטלפון" width="176" height="176" hidden>
+    <a id="apk" download="Living-AI.apk"></a>
+    <p class="small" id="apkV"></p>
+  </section>
+  <section>
+    <h3 id="webTitle">מהדפדפן, בלי להוריד</h3>
+    <p id="installText"></p>
+    <ol id="installSteps" hidden></ol>
+    <button class="go" id="installNow" hidden>התקנה</button>
+  </section>
+  <div class="acts"><button class="quiet" id="installClose">סגירה</button></div>
+</dialog>
+<p class="toast" id="toast" role="alert" hidden></p>
+<script type="module" src="/files/app.js"></script>
+</body>
+</html>

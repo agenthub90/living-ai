@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "נועה",
+  "short_name": "נועה",
+  "description": "דמות חיה שמדברים איתה בעברית, בקול.",
+  "lang": "he",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#17120e",
+  "theme_color": "#17120e",
+  "categories": ["utilities", "lifestyle"],
+  "launch_handler": { "client_mode": "focus-existing" },
+  "icons": [
+    { "src": "/images/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/images/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/images/icon-mask-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "/images/screen-phone.jpg", "sizes": "824x1830", "type": "image/jpeg", "form_factor": "narrow", "label": "נועה בטלפון" },
+    { "src": "/images/screen-wide.jpg", "sizes": "1440x860", "type": "image/jpeg", "form_factor": "wide", "label": "נועה במחשב" }
+  ]
+}

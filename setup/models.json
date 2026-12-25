@@ -1,0 +1,7 @@
+[
+  {"repo": "notmax123/BlueV3-onnx", "rev": "e9fbcd90b01e0f265c176ce00533bb14fc329944", "to": "models/bluev3", "files": ["onnx/*", "voices/*", "LICENSE.OpenRAIL-M", "LICENSES.md"]},
+  {"repo": "notmax123/RenikudPlus", "rev": "679c56ca449d41873fb8ff7711ddf7563d28198f", "to": "models/renikud", "files": ["model.onnx"]},
+  {"repo": "ivrit-ai/zipformer2-66m-streaming-he", "rev": "ee769a2a13b887f91572eec349458bfb0fe79e7a", "to": "models/zipformer", "files": ["sherpa-onnx/*"]},
+  {"repo": "Soul-AILab/SoulX-FlashHead-1_3B", "rev": "74d81686a7bd750b276ec1ade295bc4077c5868a", "to": "engine/models/flashhead", "files": ["Model_Lite/*", "VAE_LTX/*"]},
+  {"repo": "facebook/wav2vec2-base-960h", "rev": "22aad52d435eb6dbaf354bdad9b0da84ce7d6156", "to": "engine/models/wav2vec2", "files": ["*.json", "model.safetensors"]}
+]
