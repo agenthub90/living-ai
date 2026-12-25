@@ -17,7 +17,7 @@ The first character is Noa (נועה). You choose her name when you install. Her
 </div>
 
 ```powershell
-& ([scriptblock]::Create((Invoke-RestMethod https://raw.githubusercontent.com/agenthub90/living-ai/main/setup/check.ps1))) -Show
+& ([scriptblock]::Create((Invoke-RestMethod https://raw.githubusercontent.com/agenthub90/living-ai/main/setup/check.ps1).TrimStart([char]0xFEFF))) -Show
 ```
 
 <div dir="rtl">

@@ -6,13 +6,14 @@ param([string]$Root = '', [switch]$Show, [string]$Card = '')
 if ($PSVersionTable.PSVersion.Major -eq 5) { $env:PSModulePath = "$([Environment]::GetFolderPath('MyDocuments'))\WindowsPowerShell\Modules;$env:ProgramFiles\WindowsPowerShell\Modules;$env:windir\System32\WindowsPowerShell\v1.0\Modules" }      # started from PowerShell 7 it would get the modules of that one, and they do not load here
 $ErrorActionPreference = 'SilentlyContinue'
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
-if (-not $Root) { $Root = if ((Split-Path $PSScriptRoot -Leaf) -eq 'setup') { Split-Path $PSScriptRoot } else { "$env:LOCALAPPDATA\LivingAI\living-ai" } }
+$here = "$PSScriptRoot"                                                          # empty when it runs straight from the web, before anything is downloaded
+if (-not $Root) { $Root = if ($here -and (Split-Path $here -Leaf) -eq 'setup') { Split-Path $here } else { "$env:LOCALAPPDATA\LivingAI\living-ai" } }
 # What each way of drawing her needs. The same numbers are in README.md and in the template's details.
 $NEED = @{ full = @{ ram = 16; disk = 35; vram = 12; driver = 570 }; light = @{ ram = 8; disk = 15 } }
 $MEASURED = 'RTX 5090 Laptop'                                                   # the only card she was measured on (0.5 s of work for each second of picture)
 $STRONG = 'RTX\s*(4080|4090|5080|5090|3090|4070 Ti SUPER|5070 Ti|A5000|A6000|[56]000 Ada)'      # as strong as that one or near it; none of them measured
-$missing = @(); $notes = @(); $rows = @()
-function Row($what, $have, $need, $good) { $script:rows += [ordered]@{ what = $what; have = "$have"; need = "$need"; ok = [bool]$good } }
+$missing = @(); $notes = @(); $rows = New-Object System.Collections.ArrayList     # a list, not $script:rows: run from the web there is no script, and the rows went elsewhere
+function Row($what, $have, $need, $good) { [void]$rows.Add([ordered]@{ what = $what; have = "$have"; need = "$need"; ok = [bool]$good }) }
 
 $gpu = if ($Card -eq 'none') { $null } elseif ($Card) { $Card } else { & nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv,noheader,nounits 2>$null | Sort-Object { [int](($_ -split ',')[1]) } -Descending | Select-Object -First 1 }
 $name, $mem, $driver = if ($gpu) { ($gpu -split ',').Trim() } else { $null, 0, $null }
